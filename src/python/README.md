@@ -13,7 +13,7 @@ Subscribe to GEX (gamma exposure), DEX, VEX, CHEX, the full exposure summary, a 
 
 ## What it does
 
-`flashalpha-quantconnect` is the official QuantConnect LEAN bridge for the [FlashAlpha historical API](https://historical.flashalpha.com). It plumbs FlashAlpha's options-flow and dealer-positioning analytics into LEAN as first-class custom-data bars so a backtest just calls `AddData<FlashAlphaGexBar>("SPY")` (or `algorithm.AddData(GexBar, "SPY")` in Python) and the bars stream into `OnData` with full per-strike detail — gamma flips, pin probabilities, IV grids, 0DTE Greeks, VRP scores — all timestamped, all replayable, all version-pinned to the underlying SDK so schema drift dies at compile time.
+`flashalpha-quantconnect` is the official QuantConnect LEAN bridge for the [FlashAlpha historical API](https://flashalpha.com/docs/historical-api?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=intro). It plumbs FlashAlpha's options-flow and dealer-positioning analytics into LEAN as first-class custom-data bars so a backtest calls `AddData<FlashAlphaGexBar>("SPY")` (or `algorithm.AddData(GexBar, "SPY")` in Python) and the bars stream into `OnData` with full per-strike detail — gamma flips, pin probabilities, IV grids, 0DTE Greeks, VRP scores — all timestamped, all replayable, all version-pinned to the underlying SDK so schema drift dies at compile time.
 
 | Family             | Endpoint slug         | C# bar class                          | Python bar class           |
 | ------------------ | --------------------- | ------------------------------------- | -------------------------- |
@@ -35,7 +35,7 @@ Subscribe to GEX (gamma exposure), DEX, VEX, CHEX, the full exposure summary, a 
 | Option quote       | `option/quote`        | `FlashAlphaOptionQuoteBar`            | `OptionQuoteBar`           |
 | Tickers (coverage) | `tickers`             | `FlashAlphaTickersBar` + universe     | `TickersBar` + universe    |
 
-Full reference: [docs/data-types.md](docs/data-types.md).
+Full reference: [docs/data-types.md](https://github.com/FlashAlpha-lab/flashalpha-quantconnect/blob/main/docs/data-types.md).
 
 ---
 
@@ -43,7 +43,7 @@ Full reference: [docs/data-types.md](docs/data-types.md).
 
 ### QuantConnect Cloud (C# or Python)
 
-Both packages are pre-installed in QC Cloud — no `pip install` or NuGet ceremony. Add your API key to **Project → Parameters** with the key `flashalpha-api-key` and paste the value (get one at [flashalpha.com](https://flashalpha.com)). The bridge resolves it via `GetParameter` on the first request.
+Both packages are pre-installed in QC Cloud — no `pip install` or NuGet ceremony. Add your API key to **Project → Parameters** with the key `flashalpha-api-key` and paste the value (get one at [flashalpha.com](https://flashalpha.com/?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=install)). The bridge resolves it via `GetParameter` on the first request.
 
 ### Self-hosted LEAN — C# (NuGet)
 
@@ -149,27 +149,27 @@ Five more end-to-end recipes — pair-by-ticker with equity bars, 0DTE pin-risk 
 
 ## Data catalog
 
-Every bar lives at `https://historical.flashalpha.com/docs/<endpoint>`. Full field tables and side-by-side `OnData` samples are in [docs/data-types.md](docs/data-types.md).
+Each endpoint below links to its page in the FlashAlpha Historical API docs. Full field tables and side-by-side `OnData` samples are in [docs/data-types.md](https://github.com/FlashAlpha-lab/flashalpha-quantconnect/blob/main/docs/data-types.md).
 
 | Family             | Endpoint                                                                        | C# class                          | Python class           |
 | ------------------ | ------------------------------------------------------------------------------- | --------------------------------- | ---------------------- |
-| GEX                | [`exposure/gex`](https://historical.flashalpha.com/docs/exposure/gex)           | `FlashAlphaGexBar`                | `GexBar`               |
-| DEX                | [`exposure/dex`](https://historical.flashalpha.com/docs/exposure/dex)           | `FlashAlphaDexBar`                | `DexBar`               |
-| VEX                | [`exposure/vex`](https://historical.flashalpha.com/docs/exposure/vex)           | `FlashAlphaVexBar`                | `VexBar`               |
-| CHEX               | [`exposure/chex`](https://historical.flashalpha.com/docs/exposure/chex)         | `FlashAlphaChexBar`               | `ChexBar`              |
-| Exposure summary   | [`exposure/summary`](https://historical.flashalpha.com/docs/exposure/summary)   | `FlashAlphaExposureSummaryBar`    | `ExposureSummaryBar`   |
-| Exposure levels    | [`exposure/levels`](https://historical.flashalpha.com/docs/exposure/levels)     | `FlashAlphaExposureLevelsBar`     | `ExposureLevelsBar`    |
-| Vol surface        | [`surface`](https://historical.flashalpha.com/docs/surface)                     | `FlashAlphaSurfaceBar`            | `SurfaceBar`           |
-| Zero-DTE           | [`exposure/zero-dte`](https://historical.flashalpha.com/docs/exposure/zero-dte) | `FlashAlphaZeroDteBar`            | `ZeroDteBar`           |
-| Max pain           | [`max-pain`](https://historical.flashalpha.com/docs/max-pain)                   | `FlashAlphaMaxPainBar`            | `MaxPainBar`           |
-| Volatility         | [`volatility`](https://historical.flashalpha.com/docs/volatility)               | `FlashAlphaVolatilityBar`         | `VolatilityBar`        |
-| Advanced vol       | [`adv-volatility`](https://historical.flashalpha.com/docs/adv-volatility)       | `FlashAlphaAdvVolatilityBar`      | `AdvVolatilityBar`     |
-| VRP                | [`vrp`](https://historical.flashalpha.com/docs/vrp)                             | `FlashAlphaVrpBar`                | `VrpBar`               |
-| Narrative          | [`narrative`](https://historical.flashalpha.com/docs/narrative)                 | `FlashAlphaNarrativeBar`          | `NarrativeBar`         |
-| Stock summary      | [`stock/summary`](https://historical.flashalpha.com/docs/stock/summary)         | `FlashAlphaStockSummaryBar`       | `StockSummaryBar`      |
-| Stock quote        | [`stock/quote`](https://historical.flashalpha.com/docs/stock/quote)             | `FlashAlphaStockQuoteBar`         | `StockQuoteBar`        |
-| Option quote       | [`option/quote`](https://historical.flashalpha.com/docs/option/quote)           | `FlashAlphaOptionQuoteBar`        | `OptionQuoteBar`       |
-| Tickers (coverage) | [`tickers`](https://historical.flashalpha.com/docs/tickers)                     | `FlashAlphaTickersBar`            | `TickersBar`           |
+| GEX                | [`exposure/gex`](https://flashalpha.com/docs/historical-gex?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)           | `FlashAlphaGexBar`                | `GexBar`               |
+| DEX                | [`exposure/dex`](https://flashalpha.com/docs/historical-dex?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)           | `FlashAlphaDexBar`                | `DexBar`               |
+| VEX                | [`exposure/vex`](https://flashalpha.com/docs/historical-vex?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)           | `FlashAlphaVexBar`                | `VexBar`               |
+| CHEX               | [`exposure/chex`](https://flashalpha.com/docs/historical-chex?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)         | `FlashAlphaChexBar`               | `ChexBar`              |
+| Exposure summary   | [`exposure/summary`](https://flashalpha.com/docs/historical-exposure-summary?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)   | `FlashAlphaExposureSummaryBar`    | `ExposureSummaryBar`   |
+| Exposure levels    | [`exposure/levels`](https://flashalpha.com/docs/historical-gamma-levels?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)     | `FlashAlphaExposureLevelsBar`     | `ExposureLevelsBar`    |
+| Vol surface        | [`surface`](https://flashalpha.com/docs/historical-iv-surface?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)                     | `FlashAlphaSurfaceBar`            | `SurfaceBar`           |
+| Zero-DTE           | [`exposure/zero-dte`](https://flashalpha.com/docs/historical-zero-dte?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog) | `FlashAlphaZeroDteBar`            | `ZeroDteBar`           |
+| Max pain           | [`max-pain`](https://flashalpha.com/docs/historical-max-pain?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)                   | `FlashAlphaMaxPainBar`            | `MaxPainBar`           |
+| Volatility         | [`volatility`](https://flashalpha.com/docs/historical-volatility?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)               | `FlashAlphaVolatilityBar`         | `VolatilityBar`        |
+| Advanced vol       | [`adv-volatility`](https://flashalpha.com/docs/historical-iv-surface?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)       | `FlashAlphaAdvVolatilityBar`      | `AdvVolatilityBar`     |
+| VRP                | [`vrp`](https://flashalpha.com/docs/historical-vrp?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)                             | `FlashAlphaVrpBar`                | `VrpBar`               |
+| Narrative          | [`narrative`](https://flashalpha.com/docs/historical-narrative?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)                 | `FlashAlphaNarrativeBar`          | `NarrativeBar`         |
+| Stock summary      | [`stock/summary`](https://flashalpha.com/docs/historical-stock-summary?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)         | `FlashAlphaStockSummaryBar`       | `StockSummaryBar`      |
+| Stock quote        | [`stock/quote`](https://flashalpha.com/docs/historical-stock-quote?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)             | `FlashAlphaStockQuoteBar`         | `StockQuoteBar`        |
+| Option quote       | [`option/quote`](https://flashalpha.com/docs/historical-options-chain?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)           | `FlashAlphaOptionQuoteBar`        | `OptionQuoteBar`       |
+| Tickers (coverage) | [`tickers`](https://flashalpha.com/docs/historical-tickers-endpoint?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=data-catalog)                     | `FlashAlphaTickersBar`            | `TickersBar`           |
 
 Sugar extensions: every bar has a one-liner — `algo.AddFlashAlphaGex("SPY")` in C#, `add_flashalpha_gex(self, "SPY")` in Python — that's equivalent to `AddData<FlashAlphaGexBar>("SPY", Resolution.Daily)` / `self.AddData(GexBar, "SPY", Resolution.Daily)` with the daily default already baked in.
 
@@ -177,7 +177,7 @@ Sugar extensions: every bar has a one-liner — `algo.AddFlashAlphaGex("SPY")` i
 
 ## Auth
 
-Get an API key at [flashalpha.com](https://flashalpha.com). The bridge resolves the key in this order:
+Get an API key at [flashalpha.com](https://flashalpha.com/?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=auth). The bridge resolves the key in this order:
 
 1. **Explicit override** — `FlashAlphaConfig.ApiKey = "fa_live_…"` in C#, `config.api_key = "fa_live_…"` in Python.
 2. **QC Cloud parameter** — set `flashalpha-api-key` under **Project → Parameters**.
@@ -238,14 +238,14 @@ The current bar set targets the *historical* endpoint family — meant for backt
 
 ### What's the relationship to the flashalpha-historical SDK?
 
-`flashalpha-historical` is the raw cross-language SDK for the FlashAlpha historical API — available for [Python](https://pypi.org/project/flashalpha-historical/), [.NET](https://www.nuget.org/packages/FlashAlpha.Historical/), [Node](https://www.npmjs.com/package/@flashalpha/historical), [Go](https://pkg.go.dev/github.com/FlashAlpha-lab/flashalpha-historical-go), and [Java](https://central.sonatype.com/artifact/com.flashalpha/flashalpha-historical). `flashalpha-quantconnect` is the *LEAN adapter* on top of it. The bridge's C# bars depend on `FlashAlpha.Historical`'s typed response models so any schema drift in the SDK breaks the build, never silently corrupts a bar. You generally don't import the SDK directly — `AddData<…>` is the user-facing surface.
+`flashalpha-historical` is the raw cross-language SDK for the FlashAlpha historical API — available for [Python](https://pypi.org/project/flashalpha-historical/), [.NET](https://www.nuget.org/packages/FlashAlpha.Historical/), [Node](https://www.npmjs.com/package/flashalpha-historical), [Go](https://pkg.go.dev/github.com/FlashAlpha-lab/flashalpha-historical-go), and [Java](https://central.sonatype.com/artifact/com.flashalpha/flashalpha-historical). `flashalpha-quantconnect` is the *LEAN adapter* on top of it. The bridge's C# bars depend on `FlashAlpha.Historical`'s typed response models so any schema drift in the SDK breaks the build, never silently corrupts a bar. You generally don't import the SDK directly — `AddData<…>` is the user-facing surface.
 
 ---
 
 ## Related
 
-- [historical.flashalpha.com](https://historical.flashalpha.com) — the underlying API.
-- [flashalpha-historical-python](https://pypi.org/project/flashalpha-historical/) / [-dotnet](https://www.nuget.org/packages/FlashAlpha.Historical/) / [-js](https://www.npmjs.com/package/@flashalpha/historical) / [-go](https://pkg.go.dev/github.com/FlashAlpha-lab/flashalpha-historical-go) / [-java](https://central.sonatype.com/artifact/com.flashalpha/flashalpha-historical) — raw SDKs.
+- [FlashAlpha Historical API docs](https://flashalpha.com/docs/historical-api?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=related) — the underlying API.
+- [flashalpha-historical-python](https://pypi.org/project/flashalpha-historical/) / [-dotnet](https://www.nuget.org/packages/FlashAlpha.Historical/) / [-js](https://www.npmjs.com/package/flashalpha-historical) / [-go](https://pkg.go.dev/github.com/FlashAlpha-lab/flashalpha-historical-go) / [-java](https://central.sonatype.com/artifact/com.flashalpha/flashalpha-historical) — raw SDKs.
 - `flashalpha-historical-examples` (upcoming) — twenty-plus end-to-end backtest essays using this bridge.
 - [LEAN custom data](https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/custom-data) — QC's reference for how custom-data subscriptions work.
 

@@ -36,7 +36,7 @@ https://flashalpha.com/docs/lab-api-overview#response-envelope
 
 ## Related
 
-- [historical.flashalpha.com](https://historical.flashalpha.com): the underlying API
+- [FlashAlpha Historical API docs](https://flashalpha.com/docs/historical-api): the underlying API
 - [flashalpha-historical (PyPI)](https://pypi.org/project/flashalpha-historical/): raw Python SDK this bridge sits on top of
 - [FlashAlpha.Historical (NuGet)](https://www.nuget.org/packages/FlashAlpha.Historical/): raw .NET SDK
 - [LEAN custom data](https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/custom-data): QC's reference for custom-data subscriptions
