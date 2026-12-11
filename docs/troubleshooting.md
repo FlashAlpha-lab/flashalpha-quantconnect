@@ -115,7 +115,7 @@ This doc covers:
 - **Configure an HTTPS proxy** if your network requires one — both Python (`HTTPS_PROXY` env var) and .NET (`HttpClient`'s default proxy detection) respect the standard env vars.
 - **Bump the timeout.** `FlashAlphaConfig.HttpTimeout = TimeSpan.FromSeconds(60)` (C#) / `config.http_timeout_s = 60.0` (Python) for slow corporate networks.
 - **Update root certs** if TLS validation is failing — Ubuntu `apt install --reinstall ca-certificates`, macOS automatic via system update, Windows via Windows Update.
-- **Check [status.flashalpha.com](https://status.flashalpha.com)** for an active incident.
+- **Check the [FlashAlpha status page](https://flashalpha.com/status)** for an active incident.
 
 ---
 
