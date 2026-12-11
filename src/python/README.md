@@ -13,7 +13,7 @@ Subscribe to GEX (gamma exposure), DEX, VEX, CHEX, the full exposure summary, a 
 
 ## What it does
 
-`flashalpha-quantconnect` is the official QuantConnect LEAN bridge for the [FlashAlpha historical API](https://flashalpha.com/docs/historical-api?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=intro). It plumbs FlashAlpha's options-flow and dealer-positioning analytics into LEAN as first-class custom-data bars so a backtest just calls `AddData<FlashAlphaGexBar>("SPY")` (or `algorithm.AddData(GexBar, "SPY")` in Python) and the bars stream into `OnData` with full per-strike detail — gamma flips, pin probabilities, IV grids, 0DTE Greeks, VRP scores — all timestamped, all replayable, all version-pinned to the underlying SDK so schema drift dies at compile time.
+`flashalpha-quantconnect` is the official QuantConnect LEAN bridge for the [FlashAlpha historical API](https://flashalpha.com/docs/historical-api?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect&utm_content=intro). It plumbs FlashAlpha's options-flow and dealer-positioning analytics into LEAN as first-class custom-data bars so a backtest calls `AddData<FlashAlphaGexBar>("SPY")` (or `algorithm.AddData(GexBar, "SPY")` in Python) and the bars stream into `OnData` with full per-strike detail — gamma flips, pin probabilities, IV grids, 0DTE Greeks, VRP scores — all timestamped, all replayable, all version-pinned to the underlying SDK so schema drift dies at compile time.
 
 | Family             | Endpoint slug         | C# bar class                          | Python bar class           |
 | ------------------ | --------------------- | ------------------------------------- | -------------------------- |
@@ -35,7 +35,7 @@ Subscribe to GEX (gamma exposure), DEX, VEX, CHEX, the full exposure summary, a 
 | Option quote       | `option/quote`        | `FlashAlphaOptionQuoteBar`            | `OptionQuoteBar`           |
 | Tickers (coverage) | `tickers`             | `FlashAlphaTickersBar` + universe     | `TickersBar` + universe    |
 
-Full reference: [docs/data-types.md](docs/data-types.md).
+Full reference: [docs/data-types.md](https://github.com/FlashAlpha-lab/flashalpha-quantconnect/blob/main/docs/data-types.md).
 
 ---
 
@@ -149,7 +149,7 @@ Five more end-to-end recipes — pair-by-ticker with equity bars, 0DTE pin-risk 
 
 ## Data catalog
 
-Each endpoint below links to its page in the FlashAlpha Historical API docs. Full field tables and side-by-side `OnData` samples are in [docs/data-types.md](docs/data-types.md).
+Each endpoint below links to its page in the FlashAlpha Historical API docs. Full field tables and side-by-side `OnData` samples are in [docs/data-types.md](https://github.com/FlashAlpha-lab/flashalpha-quantconnect/blob/main/docs/data-types.md).
 
 | Family             | Endpoint                                                                        | C# class                          | Python class           |
 | ------------------ | ------------------------------------------------------------------------------- | --------------------------------- | ---------------------- |

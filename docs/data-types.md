@@ -42,7 +42,7 @@ Field tables use these conventions:
 
 ## GEX — gamma exposure
 
-- **Endpoint:** [`exposure/gex`](https://flashalpha.com/docs/historical-gex)
+- **Endpoint:** [`exposure/gex`](https://flashalpha.com/docs/historical-gex?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaGexBar`
 - **Python class:** `GexBar`
 - **Sugar:** `algo.AddFlashAlphaGex("SPY")` / `add_flashalpha_gex(self, "SPY")`
@@ -114,7 +114,7 @@ def OnData(self, slice):
 
 ## DEX — delta exposure
 
-- **Endpoint:** [`exposure/dex`](https://flashalpha.com/docs/historical-dex)
+- **Endpoint:** [`exposure/dex`](https://flashalpha.com/docs/historical-dex?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaDexBar`
 - **Python class:** `DexBar`
 - **Sugar:** `algo.AddFlashAlphaDex("SPY")` / `add_flashalpha_dex(self, "SPY")`
@@ -167,7 +167,7 @@ self.Debug(f"net_dex={bar.NetDex:.0f}")
 
 ## VEX — vanna exposure
 
-- **Endpoint:** [`exposure/vex`](https://flashalpha.com/docs/historical-vex)
+- **Endpoint:** [`exposure/vex`](https://flashalpha.com/docs/historical-vex?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaVexBar`
 - **Python class:** `VexBar`
 - **Sugar:** `algo.AddFlashAlphaVex("SPY")` / `add_flashalpha_vex(self, "SPY")`
@@ -219,7 +219,7 @@ if bar.VexInterpretation:
 
 ## CHEX — charm exposure
 
-- **Endpoint:** [`exposure/chex`](https://flashalpha.com/docs/historical-chex)
+- **Endpoint:** [`exposure/chex`](https://flashalpha.com/docs/historical-chex?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaChexBar`
 - **Python class:** `ChexBar`
 - **Sugar:** `algo.AddFlashAlphaChex("SPY")` / `add_flashalpha_chex(self, "SPY")`
@@ -271,7 +271,7 @@ self.Debug(f"net_chex={bar.NetChex:.0f}")
 
 ## Exposure summary
 
-- **Endpoint:** [`exposure/summary`](https://flashalpha.com/docs/historical-exposure-summary)
+- **Endpoint:** [`exposure/summary`](https://flashalpha.com/docs/historical-exposure-summary?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaExposureSummaryBar`
 - **Python class:** `ExposureSummaryBar`
 - **Sugar:** `algo.AddFlashAlphaExposureSummary("SPY")` / `add_flashalpha_exposure_summary(self, "SPY")`
@@ -331,7 +331,7 @@ self.Debug(f"regime={bar.Regime}  net_gex={ex.get('net_gex'):.0f}  hedging↑1%=
 
 ## Exposure levels
 
-- **Endpoint:** [`exposure/levels`](https://flashalpha.com/docs/historical-gamma-levels)
+- **Endpoint:** [`exposure/levels`](https://flashalpha.com/docs/historical-gamma-levels?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaExposureLevelsBar`
 - **Python class:** `ExposureLevelsBar`
 - **Sugar:** `algo.AddFlashAlphaExposureLevels("SPY")` / `add_flashalpha_exposure_levels(self, "SPY")`
@@ -386,7 +386,7 @@ self.Debug(f"flip={lv.get('gamma_flip')}  callWall={lv.get('call_wall')}  putWal
 
 ## Vol surface
 
-- **Endpoint:** [`surface`](https://flashalpha.com/docs/historical-iv-surface)
+- **Endpoint:** [`surface`](https://flashalpha.com/docs/historical-iv-surface?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaSurfaceBar`
 - **Python class:** `SurfaceBar`
 - **Sugar:** `algo.AddFlashAlphaSurface("SPY")` / `add_flashalpha_surface(self, "SPY")`
@@ -453,7 +453,7 @@ There's an interpolation recipe in [docs/recipes/vol-surface-snapshot-in-quantco
 
 ## Zero-DTE
 
-- **Endpoint:** [`exposure/zero-dte`](https://flashalpha.com/docs/historical-zero-dte)
+- **Endpoint:** [`exposure/zero-dte`](https://flashalpha.com/docs/historical-zero-dte?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaZeroDteBar`
 - **Python class:** `ZeroDteBar`
 - **Sugar:** `algo.AddFlashAlphaZeroDte("SPY")` / `add_flashalpha_zero_dte(self, "SPY")`
@@ -545,7 +545,7 @@ Full pin-risk recipe: [docs/recipes/0dte-pin-risk-check-in-quantconnect.md](reci
 
 ## Max pain
 
-- **Endpoint:** [`max-pain`](https://flashalpha.com/docs/historical-max-pain)
+- **Endpoint:** [`max-pain`](https://flashalpha.com/docs/historical-max-pain?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaMaxPainBar`
 - **Python class:** `MaxPainBar`
 - **Sugar:** `algo.AddFlashAlphaMaxPain("SPY")` / `add_flashalpha_max_pain(self, "SPY")`
@@ -611,7 +611,7 @@ self.Debug(f"pain={bar.MaxPainStrike:.2f}  prob={bar.PinProbability}  signal={ba
 
 ## Volatility
 
-- **Endpoint:** [`volatility`](https://flashalpha.com/docs/historical-volatility)
+- **Endpoint:** [`volatility`](https://flashalpha.com/docs/historical-volatility?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaVolatilityBar`
 - **Python class:** `VolatilityBar`
 - **Sugar:** `algo.AddFlashAlphaVolatility("SPY")` / `add_flashalpha_volatility(self, "SPY")`
@@ -676,14 +676,14 @@ self.Debug(f"atm_iv={bar.AtmIv:.3f}  rv_20d={rv.get('rv_20d'):.3f}")
 
 ## Advanced volatility
 
-- **Endpoint:** [`adv-volatility`](https://flashalpha.com/docs/historical-iv-surface)
+- **Endpoint:** [`adv-volatility`](https://flashalpha.com/docs/historical-iv-surface?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaAdvVolatilityBar`
 - **Python class:** `AdvVolatilityBar`
 - **Sugar:** `algo.AddFlashAlphaAdvVolatility("SPY")` / `add_flashalpha_adv_volatility(self, "SPY")`
 
 Per-expiry SVI parameters, forward prices, the full total-variance surface (log-moneyness × tenor grid), arbitrage flags, variance-swap fair values, and second-/third-order Greek surfaces.
 
-**Plan tier:** Alpha or above. **Latency:** up to ~1.5s. Bump `HttpTimeout` if you see timeouts.
+**Plan tier:** Alpha or above. Responses can take about 1.5 seconds. Bump `HttpTimeout` if you see timeouts.
 
 ### Fields
 
@@ -739,7 +739,7 @@ for p in (bar.SviParameters or []):
 
 ## VRP — variance risk premium
 
-- **Endpoint:** [`vrp`](https://flashalpha.com/docs/historical-vrp)
+- **Endpoint:** [`vrp`](https://flashalpha.com/docs/historical-vrp?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaVrpBar`
 - **Python class:** `VrpBar`
 - **Sugar:** `algo.AddFlashAlphaVrp("SPY")` / `add_flashalpha_vrp(self, "SPY")`
@@ -819,7 +819,7 @@ self.Debug(
 
 ## Narrative
 
-- **Endpoint:** [`narrative`](https://flashalpha.com/docs/historical-narrative)
+- **Endpoint:** [`narrative`](https://flashalpha.com/docs/historical-narrative?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaNarrativeBar`
 - **Python class:** `NarrativeBar`
 - **Sugar:** `algo.AddFlashAlphaNarrative("SPY")` / `add_flashalpha_narrative(self, "SPY")`
@@ -875,7 +875,7 @@ self.Debug(n.get("outlook", ""))
 
 ## Stock summary
 
-- **Endpoint:** [`stock/summary`](https://flashalpha.com/docs/historical-stock-summary)
+- **Endpoint:** [`stock/summary`](https://flashalpha.com/docs/historical-stock-summary?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaStockSummaryBar`
 - **Python class:** `StockSummaryBar`
 - **Sugar:** `algo.AddFlashAlphaStockSummary("SPY")` / `add_flashalpha_stock_summary(self, "SPY")`
@@ -942,7 +942,7 @@ self.Debug(f"mid={pq.get('mid')}  atm_iv={vol.get('atm_iv')}  flip={ex.get('gamm
 
 ## Stock quote
 
-- **Endpoint:** [`stock/quote`](https://flashalpha.com/docs/historical-stock-quote)
+- **Endpoint:** [`stock/quote`](https://flashalpha.com/docs/historical-stock-quote?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaStockQuoteBar`
 - **Python class:** `StockQuoteBar`
 - **Sugar:** `algo.AddFlashAlphaStockQuote("SPY")` / `add_flashalpha_stock_quote(self, "SPY")`
@@ -996,7 +996,7 @@ self.Debug(f"bid={bar.Bid}  ask={bar.Ask}  mid={bar.Mid}")
 
 ## Option quote
 
-- **Endpoint:** [`option/quote`](https://flashalpha.com/docs/historical-options-chain)
+- **Endpoint:** [`option/quote`](https://flashalpha.com/docs/historical-options-chain?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaOptionQuoteBar`
 - **Python class:** `OptionQuoteBar`
 - **Sugar:** `algo.AddFlashAlphaOptionQuote("SPY")` / `add_flashalpha_option_quote(self, "SPY")`
@@ -1087,7 +1087,7 @@ if atm_call:
 
 ## Tickers (coverage)
 
-- **Endpoint:** [`tickers`](https://flashalpha.com/docs/historical-tickers-endpoint)
+- **Endpoint:** [`tickers`](https://flashalpha.com/docs/historical-tickers-endpoint?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 - **C# class:** `FlashAlphaTickersBar` + `FlashAlphaTickersUniverse`
 - **Python class:** `TickersBar` + `FlashAlphaTickersUniverse`
 - **Sugar:** `algo.AddFlashAlphaTickers()` / `add_flashalpha_tickers(self)`

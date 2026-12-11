@@ -115,7 +115,7 @@ This doc covers:
 - **Configure an HTTPS proxy** if your network requires one — both Python (`HTTPS_PROXY` env var) and .NET (`HttpClient`'s default proxy detection) respect the standard env vars.
 - **Bump the timeout.** `FlashAlphaConfig.HttpTimeout = TimeSpan.FromSeconds(60)` (C#) / `config.http_timeout_s = 60.0` (Python) for slow corporate networks.
 - **Update root certs** if TLS validation is failing — Ubuntu `apt install --reinstall ca-certificates`, macOS automatic via system update, Windows via Windows Update.
-- **Check the [FlashAlpha status page](https://flashalpha.com/status)** for an active incident.
+- **Check the [FlashAlpha status page](https://flashalpha.com/status?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)** for an active incident.
 
 ---
 
@@ -232,7 +232,7 @@ Fix: upgrade in the FlashAlpha dashboard, or remove the `AddData<…>` for the r
 
 ## slow-adv-vol
 
-The `adv-volatility` endpoint runs SVI calibration plus full surface arbitrage checks on each request. **Responses can take ~1.5s.** First request after a process restart, or on a date that's never been requested before, blows past the default 30-second HTTP timeout only on pathological surfaces — but per-bar latency is noticeably higher than `gex` or `surface`.
+The `adv-volatility` endpoint runs SVI calibration plus full surface arbitrage checks on each request. **Responses can take ~1.5s.** On complex surfaces, a request can exceed the default 30-second HTTP timeout.
 
 If you're hitting timeouts:
 
