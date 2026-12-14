@@ -75,7 +75,7 @@ Same env var:
 export FLASHALPHA_API_KEY="fa_live_..."
 ```
 
-Full auth setup — including CI secrets and key resolution order — lives in [docs/auth.md](docs/auth.md).
+Full auth setup — including CI secrets and key resolution order — lives in [docs/auth.md](../../docs/auth.md).
 
 ---
 
@@ -143,7 +143,7 @@ class GexRegimeAlgorithm(QCAlgorithm):
         self.SetHoldings(self.spy, 1.0 if long_regime else 0.0)
 ```
 
-Five more end-to-end recipes — pair-by-ticker with equity bars, 0DTE pin-risk gating, vol-surface snapshots, universe selection by GEX regime — are in [docs/recipes/](docs/recipes/).
+Five more end-to-end recipes — pair-by-ticker with equity bars, 0DTE pin-risk gating, vol-surface snapshots, universe selection by GEX regime — are in [docs/recipes/](../../docs/recipes/).
 
 ---
 
@@ -183,7 +183,7 @@ Get an API key at [flashalpha.com](https://flashalpha.com/?utm_source=github&utm
 2. **QC Cloud parameter** — set `flashalpha-api-key` under **Project → Parameters**.
 3. **Environment variable** — `FLASHALPHA_API_KEY` for self-hosted LEAN.
 
-If all three miss the bridge throws `FlashAlphaAuthMissingException` (error code `FA-AUTH-001`). Full setup — including CI, dotenv, and secrets hygiene — in [docs/auth.md](docs/auth.md).
+If all three miss the bridge throws `FlashAlphaAuthMissingException` (error code `FA-AUTH-001`). Full setup — including CI, dotenv, and secrets hygiene — in [docs/auth.md](../../docs/auth.md).
 
 ---
 
@@ -206,11 +206,11 @@ A 252-day daily backtest of GEX on `SPY` is 252 API calls. The same backtest at 
 
 Five end-to-end recipes, each a copy-paste template:
 
-- [Subscribe to GEX in QuantConnect](docs/recipes/subscribe-to-gex-in-quantconnect.md) — basics.
-- [Filter universe by GEX regime](docs/recipes/filter-universe-by-gex-regime.md) — `FlashAlphaTickersUniverse` + per-name GEX gating.
-- [Combine FlashAlpha with equity data](docs/recipes/combine-flashalpha-with-equity-data.md) — pair `AddEquity` and `AddData<…>` by ticker string in `OnData`.
-- [0DTE pin-risk check in QuantConnect](docs/recipes/0dte-pin-risk-check-in-quantconnect.md) — gate 0DTE entries on dealer-pin score.
-- [Vol-surface snapshot in QuantConnect](docs/recipes/vol-surface-snapshot-in-quantconnect.md) — read the IV grid, interpolate at a custom strike/tenor.
+- [Subscribe to GEX in QuantConnect](../../docs/recipes/subscribe-to-gex-in-quantconnect.md) — basics.
+- [Filter universe by GEX regime](../../docs/recipes/filter-universe-by-gex-regime.md) — `FlashAlphaTickersUniverse` + per-name GEX gating.
+- [Combine FlashAlpha with equity data](../../docs/recipes/combine-flashalpha-with-equity-data.md) — pair `AddEquity` and `AddData<…>` by ticker string in `OnData`.
+- [0DTE pin-risk check in QuantConnect](../../docs/recipes/0dte-pin-risk-check-in-quantconnect.md) — gate 0DTE entries on dealer-pin score.
+- [Vol-surface snapshot in QuantConnect](../../docs/recipes/vol-surface-snapshot-in-quantconnect.md) — read the IV grid, interpolate at a custom strike/tenor.
 
 ---
 
@@ -218,7 +218,7 @@ Five end-to-end recipes, each a copy-paste template:
 
 ### Why does FlashAlpha use a separate custom-data Symbol from AddEquity?
 
-QC's custom-data subscription system mints a fresh `Symbol` for each `AddData<T>(ticker, …)` call — distinct from the equity `Symbol` returned by `AddEquity(ticker, …)`. The two are *not interchangeable* in `Slice` lookups. Typical algos hold both symbols as fields and pair them by ticker string in `OnData`. There's a worked example in [docs/recipes/combine-flashalpha-with-equity-data.md](docs/recipes/combine-flashalpha-with-equity-data.md) and a deeper dive at [docs/troubleshooting.md#why-two-symbols](docs/troubleshooting.md#why-two-symbols).
+QC's custom-data subscription system mints a fresh `Symbol` for each `AddData<T>(ticker, …)` call — distinct from the equity `Symbol` returned by `AddEquity(ticker, …)`. The two are *not interchangeable* in `Slice` lookups. Typical algos hold both symbols as fields and pair them by ticker string in `OnData`. There's a worked example in [docs/recipes/combine-flashalpha-with-equity-data.md](../../docs/recipes/combine-flashalpha-with-equity-data.md) and a deeper dive at [docs/troubleshooting.md#why-two-symbols](../../docs/troubleshooting.md#why-two-symbols).
 
 ### What's the API cost per backtest day?
 
@@ -230,7 +230,7 @@ Yes. Both the NuGet and PyPI packages are available in the QC Cloud project envi
 
 ### How is this different from polygon/CBOE feeds?
 
-Polygon and CBOE ship the raw chain — quotes, OI, Greeks. FlashAlpha ships the *positioning analytics* derived from that chain: net dealer GEX/DEX/VEX/CHEX, the gamma flip strike, call/put walls, 0DTE pin probability, dealer hedging-flow estimates, the smoothed IV surface and SVI parameters, VRP and harvest scores, plain-English narrative summaries. You can feed FlashAlpha and raw option data into the same algorithm — see [docs/recipes/combine-flashalpha-with-equity-data.md](docs/recipes/combine-flashalpha-with-equity-data.md).
+Polygon and CBOE ship the raw chain — quotes, OI, Greeks. FlashAlpha ships the *positioning analytics* derived from that chain: net dealer GEX/DEX/VEX/CHEX, the gamma flip strike, call/put walls, 0DTE pin probability, dealer hedging-flow estimates, the smoothed IV surface and SVI parameters, VRP and harvest scores, plain-English narrative summaries. You can feed FlashAlpha and raw option data into the same algorithm — see [docs/recipes/combine-flashalpha-with-equity-data.md](../../docs/recipes/combine-flashalpha-with-equity-data.md).
 
 ### Can I use this for live trading?
 
