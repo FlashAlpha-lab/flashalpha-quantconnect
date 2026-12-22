@@ -197,9 +197,9 @@ Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-ove
 
 Each endpoint below links to its page in the FlashAlpha Historical API docs. Full field tables and side-by-side `OnData` samples are in [docs/data-types.md](docs/data-types.md).
 
-> **Tier note:** GEX, levels, and 0DTE bars work on standard tiers. Flow,
-> CHEX/VEX (vanna/charm), and point-in-time historical bars require the
-> **Alpha tier**. [What Alpha unlocks](https://flashalpha.com/for-quant-teams?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
+> **Tier note:** these bars come from the Historical API, which needs the
+> **Growth tier** or higher. Growth covers the last 12 months. The **Alpha tier**
+> covers the full archive since 2017 and adds the VRP and advanced volatility bars. [What Alpha unlocks](https://flashalpha.com/for-quant-teams?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-quantconnect)
 
 | Family             | Endpoint                                                                        | C# class                          | Python class           |
 | ------------------ | ------------------------------------------------------------------------------- | --------------------------------- | ---------------------- |
@@ -329,8 +329,8 @@ calculator and stock quotes. Paid tiers add:
 
 - **DEX, VEX (vanna) and CHEX (charm) exposure, plus max pain** — from the **Basic tier**
   ($79/mo), with ETF and index symbols.
-- **Full-chain GEX, 0DTE and flow analytics** — from the **Growth tier** ($299/mo).
-- **Point-in-time replay since 2017, SVI vol surfaces, VRP analytics, higher-order Greeks**,
+- **Full-chain GEX, 0DTE, flow analytics and the last 12 months of historical replay** — from the **Growth tier** ($299/mo).
+- **The full point-in-time archive since 2017, SVI vol surfaces, VRP analytics, higher-order Greeks**,
   unlimited — the **Alpha tier** ($1,499/mo). FlashAlpha is one of the only
   public APIs publishing aggregate vanna and charm exposure across the full universe, with
   no look-ahead and no training-serving skew.

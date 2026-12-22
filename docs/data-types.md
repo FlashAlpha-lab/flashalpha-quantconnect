@@ -880,7 +880,7 @@ self.Debug(n.get("outlook", ""))
 - **Python class:** `StockSummaryBar`
 - **Sugar:** `algo.AddFlashAlphaStockSummary("SPY")` / `add_flashalpha_stock_summary(self, "SPY")`
 
-The "single best snapshot" composite endpoint — price + volatility + options flow + exposure + macro context. Use this when one bar should give you the whole picture for a name. **Plan tier:** Alpha or above.
+The "single best snapshot" composite endpoint — price + volatility + options flow + exposure + macro context. Use this when one bar should give you the whole picture for a name. **Plan tier:** Growth or above (Growth: the last 12 months).
 
 **Historical-specific gaps:**
 

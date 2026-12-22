@@ -60,7 +60,7 @@ This doc covers:
 ### Fixes
 
 - **Confirm the key in the FlashAlpha dashboard.** Last four characters should match the `(…AbCd)` in the exception. If they don't, you're not picking up the key you think you are — re-check the resolution chain.
-- **Check plan tier.** If only certain endpoints fail (e.g. `vrp` 403, `gex` 200) you've outgrown the free tier — upgrade or remove the `AddData<…>` for the restricted bar.
+- **Check plan tier.** If only certain endpoints fail (e.g. `vrp` 403, `gex` 200), the bar needs Alpha. On Growth, a 403 with `earliest_date` means the date is older than 12 months. Upgrade or remove the `AddData<…>` for the restricted bar.
 - **Allow-list the runner IP** if you've configured IP restrictions on the key, or remove the restriction for CI runs.
 - **Rotate the key** if there's any chance it leaked. The dashboard can issue a fresh one in seconds.
 
