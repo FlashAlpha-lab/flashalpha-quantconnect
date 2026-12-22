@@ -8,7 +8,7 @@ If you already have an API key and a project, skip to [first algorithm](#first-a
 
 ## Prerequisites
 
-- A **FlashAlpha API key.** Sign up at [flashalpha.com](https://flashalpha.com); free tier covers the basic exposure endpoints. Higher-tier endpoints (`vrp`, `adv-volatility`, `stock/summary`) require an Alpha plan.
+- A **FlashAlpha API key.** Sign up at [flashalpha.com](https://flashalpha.com). The bridge reads the Historical API, which needs a Growth plan or higher: Growth covers the last 12 months, Alpha the full archive. The `vrp` and `adv-volatility` endpoints require an Alpha plan.
 - A **QuantConnect environment.** Either:
   - **QC Cloud** — sign in at [quantconnect.com](https://www.quantconnect.com), create a project. The bridge is pre-installed.
   - **Self-hosted LEAN** — install the [LEAN CLI](https://www.lean.io/docs/v2/lean-cli/getting-started/installation), have either the .NET 6+ SDK or Python 3.10+ available depending on which language you use.

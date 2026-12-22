@@ -17,7 +17,7 @@ This doc covers:
 
 ## Where to get a key
 
-Sign up at [flashalpha.com](https://flashalpha.com). Keys are issued from the account dashboard under **API Keys**. The free tier covers the basic exposure endpoints (`exposure/gex`, `exposure/dex`, `exposure/vex`, `exposure/chex`, `exposure/summary`, `exposure/levels`, `surface`, `max-pain`); paid tiers unlock `vrp`, `adv-volatility`, and the composite `stock/summary` endpoint.
+Sign up at [flashalpha.com](https://flashalpha.com). Keys are issued from the account dashboard under **API Keys**. The bridge reads the Historical API, which needs the Growth plan or higher. Growth covers the basic exposure endpoints (`exposure/gex`, `exposure/dex`, `exposure/vex`, `exposure/chex`, `exposure/summary`, `exposure/levels`, `surface`, `max-pain`) and the composite `stock/summary` endpoint for the last 12 months. Alpha covers the full archive and unlocks `vrp` and `adv-volatility`.
 
 Keys begin with `fa_live_` for production keys and `fa_test_` for sandbox keys. Both work against the same API host — the prefix is informational.
 
